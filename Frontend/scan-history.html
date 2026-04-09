@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History - CyberSec Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span style="font-size: 1.5rem;">🛡️</span> CyberSec
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="scan-new.html" class="nav-item"><span>🚀</span> New Scan</a>
+                <a href="scan-history.html" class="nav-item active"><span>clock</span> History</a>
+                <a href="bugs.html" class="nav-item"><span>🐛</span> Vulnerabilities</a>
+                <a href="profile.html" class="nav-item"><span>👤</span> Profile</a>
+            </nav>
+            <div class="user-profile-mini">
+                <div
+                    style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-hover); display: flex; align-items: center; justify-content: center;">
+                    👤</div>
+                <div style="flex: 1;">User</div>
+                <button id="logout-btn" class="btn-icon">🚪</button>
+            </div>
+        </aside>
+
+        <header class="topbar">
+            <h1 class="page-title">Scan History</h1>
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px;">☀️</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Target</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Vulnerabilities</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scan-history-body">
+                            <tr>
+                                <td colspan="5" class="text-center" style="padding: 2rem;">
+                                    <div class="spinner spinner-dark" style="margin: 0 auto;"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/scans.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,696 @@
+{
+  "info": {
+    "name": "Attack Path Discovery Framework",
+    "description": "Complete API collection for Attack Path Discovery and Severity Assessment Framework",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "description": "User authentication endpoints",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.environment.set('user_id', pm.response.json().user.id);",
+                  "    pm.environment.set('user_email', pm.response.json().user.email);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"email\\\": \\\"researcher@security.local\\\",\\n  \\\"password\\\": \\\"SecurePassword123\\\"\\n}"
+            },
+            "url": {
+              "raw": "http://172.19.229.71:3000/auth/register",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Register a new user account"
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var token = pm.response.json().token;",
+                  "    pm.environment.set('jwt_token', token);",
+                  "    pm.environment.set('user_id', pm.response.json().user.id);",
+                  "    pm.environment.set('user_email', pm.response.json().user.email);",
+                  "    console.log('Token saved: ' + token.substring(0, 20) + '...');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"email\\\": \\\"admin@example.com\\\",\\n  \\\"password\\\": \\\"admin123\\\"\\n}"
+            },
+            "url": {
+              "raw": "http://172.19.229.71:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login with email and password. Stores JWT token automatically."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/auth/me",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Get current authenticated user profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/auth/users",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "users"
+              ]
+            },
+            "description": "Get all users (admin only)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Scanning",
+      "description": "Vulnerability scanning endpoints",
+      "item": [
+        {
+          "name": "Start New Scan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "    var scanId = pm.response.json().scanId;",
+                  "    pm.environment.set('scan_id', scanId);",
+                  "    console.log('Scan ID: ' + scanId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "targetName",
+                  "value": "Production Servers",
+                  "type": "text"
+                },
+                {
+                  "key": "targetFile",
+                  "type": "file",
+                  "src": "targets.txt"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://172.19.229.71:3000/scan",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "scan"
+              ]
+            },
+            "description": "Upload target file and start vulnerability scan. Note: Requires targets.txt file in form data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Scan Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/scan/status/{{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "scan",
+                "status",
+                "{{scan_id}}"
+              ]
+            },
+            "description": "Check the current status of a scan (pending/running/completed/failed)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Scan Info (Full Details)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/scan/info/{{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "scan",
+                "info",
+                "{{scan_id}}"
+              ]
+            },
+            "description": "Get complete scan details including all vulnerabilities and severity breakdown"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Scan History",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/scan/history?limit=10",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "scan",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get user's scan history with optional limit parameter"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Scan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/scan/{{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "scan",
+                "{{scan_id}}"
+              ]
+            },
+            "description": "Delete a scan and associated vulnerabilities"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Vulnerabilities",
+      "description": "Vulnerability filtering and retrieval endpoints",
+      "item": [
+        {
+          "name": "Get All Vulnerabilities",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/bug/info?scanId={{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "bug",
+                "info"
+              ],
+              "query": [
+                {
+                  "key": "scanId",
+                  "value": "{{scan_id}}"
+                }
+              ]
+            },
+            "description": "Get all vulnerabilities for a specific scan (optional scanId parameter)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Critical Vulnerabilities",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/bug/critical?scanId={{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "bug",
+                "critical"
+              ],
+              "query": [
+                {
+                  "key": "scanId",
+                  "value": "{{scan_id}}"
+                }
+              ]
+            },
+            "description": "Filter vulnerabilities by CRITICAL severity (CVSS 9.0-10.0)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get High Severity Vulnerabilities",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/bug/high?scanId={{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "bug",
+                "high"
+              ],
+              "query": [
+                {
+                  "key": "scanId",
+                  "value": "{{scan_id}}"
+                }
+              ]
+            },
+            "description": "Filter vulnerabilities by HIGH severity (CVSS 7.0-8.9)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Medium Severity Vulnerabilities",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/bug/medium?scanId={{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "bug",
+                "medium"
+              ],
+              "query": [
+                {
+                  "key": "scanId",
+                  "value": "{{scan_id}}"
+                }
+              ]
+            },
+            "description": "Filter vulnerabilities by MEDIUM severity (CVSS 4.0-6.9)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Low Severity Vulnerabilities",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/bug/low?scanId={{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "bug",
+                "low"
+              ],
+              "query": [
+                {
+                  "key": "scanId",
+                  "value": "{{scan_id}}"
+                }
+              ]
+            },
+            "description": "Filter vulnerabilities by LOW severity (CVSS 0.1-3.9)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Info Level Findings",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/bug/info-level?scanId={{scan_id}}",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "bug",
+                "info-level"
+              ],
+              "query": [
+                {
+                  "key": "scanId",
+                  "value": "{{scan_id}}"
+                }
+              ]
+            },
+            "description": "Get informational findings (fingerprinting, comments, etc.)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Health & Status",
+      "description": "Health check and monitoring endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/health",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check if API service is running"
+          },
+          "response": []
+        },
+        {
+          "name": "Readiness Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/health/ready",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                "health",
+                "ready"
+              ]
+            },
+            "description": "Check if API is ready (database accessible)"
+          },
+          "response": []
+        },
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://172.19.229.71:3000/",
+              "protocol": "http",
+              "host": [
+                "172.19.229.71"
+              ],
+              "port": "3000",
+              "path": [
+                ""
+              ]
+            },
+            "description": "Get API information and available endpoints"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://172.19.229.71:3000",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "scan_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_email",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

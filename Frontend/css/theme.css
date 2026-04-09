@@ -1,0 +1,77 @@
+/* theme.css - CSS Variables & Theme Definitions */
+
+:root {
+  /* Default Theme (Dark) */
+  --bg-body: #121212;
+  --bg-card: #1e1e1e;
+  --bg-sidebar: #181818;
+  --bg-input: #2a2a2a;
+  --bg-hover: #333333;
+  
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+  
+  --border-color: #333333;
+  
+  /* Brand Colors */
+  --primary: #3ddc97; /* Mineral Green */
+  --primary-hover: #2cb57a;
+  --primary-text: #000000;
+  
+  --accent: #5e6ad2;
+  --accent-hover: #4b56b0;
+  
+  /* Status Colors */
+  --status-pending: #a0a0a0;
+  --status-running: #3da4dc;
+  --status-completed: #3ddc97;
+  --status-failed: #dc3d3d;
+  --status-terminated: #f5a623;
+
+  /* Severity Colors */
+  --severity-critical: #ff4d4d;
+  --severity-high: #ff9f43;
+  --severity-medium: #feca57;
+  --severity-low: #54a0ff;
+  --severity-info: #a0a0a0;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 16px rgba(0,0,0,0.4);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+}
+
+[data-theme="light"] {
+  --bg-body: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-input: #f0f2f5;
+  --bg-hover: #f0f2f5;
+  
+  --text-primary: #2d3436;
+  --text-secondary: #636e72;
+  --text-muted: #b2bec3;
+  
+  --border-color: #dfe6e9;
+  
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+}

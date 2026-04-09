@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Scan - CyberSec Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar duplicated for consistency -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span style="font-size: 1.5rem;">🛡️</span> CyberSec
+            </div>
+
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="scan-new.html" class="nav-item active"><span>🚀</span> New Scan</a>
+                <a href="scan-history.html" class="nav-item"><span>clock</span> History</a>
+                <a href="bugs.html" class="nav-item"><span>🐛</span> Vulnerabilities</a>
+                <a href="profile.html" class="nav-item"><span>👤</span> Profile</a>
+            </nav>
+
+            <div class="user-profile-mini">
+                <div
+                    style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-hover); display: flex; align-items: center; justify-content: center;">
+                    👤</div>
+                <div style="flex: 1; overflow: hidden;">User</div>
+                <button id="logout-btn" class="btn-icon">🚪</button>
+            </div>
+        </aside>
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <h1 class="page-title">New Scan</h1>
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px;">☀️</button>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="main-content">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <div class="card-header">
+                    <h2 class="card-title">Initiate Vulnerability Scan</h2>
+                </div>
+
+                <form id="new-scan-form">
+                    <div class="form-group">
+                        <label for="targetName" class="form-label">Scan Name / Target Description</label>
+                        <input type="text" id="targetName" class="form-control"
+                            placeholder="e.g. Production Server Audit" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Target List (File Upload)</label>
+                        <div id="drop-zone" class="file-upload-zone">
+                            <span style="font-size: 2rem;">📁</span>
+                            <p id="file-label" style="margin-top: 10px; color: var(--text-secondary);">
+                                Drag & drop a .txt file here, or click to select
+                            </p>
+                            <input type="file" id="targetFile" accept=".txt" style="display: none;">
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+                            Upload a text file containing URLs or IPs (one per line).
+                        </p>
+                    </div>
+
+                    <div style="text-align: right; margin-top: var(--spacing-xl);">
+                        <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Start Scan 🚀</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Click on drop zone triggers file input -->
+    <script>
+        document.getElementById('drop-zone').addEventListener('click', () => {
+            document.getElementById('targetFile').click();
+        });
+    </script>
+    <script type="module" src="js/scans.js"></script>
+</body>
+
+</html>

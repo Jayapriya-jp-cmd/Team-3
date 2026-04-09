@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CyberSec Overview</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-icon {
+            align-self: flex-start;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .icon-blue {
+            background: rgba(84, 160, 255, 0.1);
+            color: #54a0ff;
+        }
+
+        .icon-green {
+            background: rgba(61, 220, 151, 0.1);
+            color: #3ddc97;
+        }
+
+        .icon-orange {
+            background: rgba(255, 159, 67, 0.1);
+            color: #ff9f43;
+        }
+
+        .icon-red {
+            background: rgba(255, 77, 77, 0.1);
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span style="font-size: 1.5rem;">🛡️</span> CyberSec
+            </div>
+
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item active">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="scan-new.html" class="nav-item">
+                    <span>🚀</span> New Scan
+                </a>
+                <a href="scan-history.html" class="nav-item">
+                    <span>clock</span> History
+                </a>
+                <a href="bugs.html" class="nav-item">
+                    <span>🐛</span> Vulnerabilities
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span>👤</span> Profile
+                </a>
+            </nav>
+
+            <div class="user-profile-mini">
+                <div
+                    style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-hover); display: flex; align-items: center; justify-content: center;">
+                    👤
+                </div>
+                <div style="flex: 1; overflow: hidden;">
+                    <div id="user-name"
+                        style="font-size: 0.875rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        User</div>
+                </div>
+                <button id="logout-btn" class="btn-icon">
+                    🚪
+                </button>
+            </div>
+        </aside>
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <h1 class="page-title">Dashboard Overview</h1>
+
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px;">
+                    ☀️
+                </button>
+                <a href="scan-new.html" class="btn btn-primary">
+                    + New Scan
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">📊</div>
+                    <span class="stat-label">Total Scans</span>
+                    <span class="stat-value" id="stat-total-scans">-</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">✅</div>
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-value" id="stat-completed">-</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-orange">⏳</div>
+                    <span class="stat-label">Active Scans</span>
+                    <span class="stat-value" id="stat-active">-</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-red">🐛</div>
+                    <span class="stat-label">Vulnerabilities Found</span>
+                    <span class="stat-value" id="stat-vulns">-</span>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Scans</h2>
+                    <a href="scan-history.html" class="btn btn-secondary" style="font-size: 0.8rem;">View All</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Target</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Issues</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-scans-body">
+                            <tr>
+                                <td colspan="5" class="text-center" style="padding: 2rem;">
+                                    <div class="spinner spinner-dark" style="margin: 0 auto;"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>

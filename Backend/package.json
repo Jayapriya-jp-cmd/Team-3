@@ -1,0 +1,39 @@
+{
+  "name": "attack-path-discovery-framework",
+  "version": "1.0.0",
+  "description": "Attack Path Discovery and Severity Assessment Framework for Offensive Security Analysis",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "node --experimental-modules --input-type=module"
+  },
+  "keywords": [
+    "cybersecurity",
+    "vulnerability-scanning",
+    "nuclei",
+    "attack-path",
+    "offensive-security"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "1.6.0",
+    "bcryptjs": "2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "16.3.1",
+    "express": "4.18.2",
+    "jsonwebtoken": "9.0.2",
+    "lowdb": "3.0.0",
+    "multer": "1.4.5-lts.1",
+    "winston": "3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

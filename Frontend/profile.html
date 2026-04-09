@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - CyberSec Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .profile-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--primary-text);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span style="font-size: 1.5rem;">🛡️</span> CyberSec
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="scan-new.html" class="nav-item"><span>🚀</span> New Scan</a>
+                <a href="scan-history.html" class="nav-item"><span>clock</span> History</a>
+                <a href="bugs.html" class="nav-item"><span>🐛</span> Vulnerabilities</a>
+                <a href="profile.html" class="nav-item active"><span>👤</span> Profile</a>
+            </nav>
+            <div class="user-profile-mini">
+                <div
+                    style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-hover); display: flex; align-items: center; justify-content: center;">
+                    👤</div>
+                <div style="flex: 1;">User</div>
+                <button id="logout-btn" class="btn-icon">🚪</button>
+            </div>
+        </aside>
+
+        <header class="topbar">
+            <h1 class="page-title">User Profile</h1>
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px;">☀️</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="card" style="max-width: 600px;">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">U</div>
+                    <div>
+                        <h2 id="profile-email" style="margin-bottom: 4px;">user@example.com</h2>
+                        <span id="profile-role" class="badge"
+                            style="background: var(--bg-hover); color: var(--text-secondary);">User</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">User ID</label>
+                    <div id="profile-id" class="form-control" style="background: var(--bg-body); border: none;">...
+                    </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: var(--spacing-lg) 0;">
+
+                <h3 style="font-size: 1.1rem; margin-bottom: var(--spacing-md);">Account Actions</h3>
+
+                <button id="logout-main" class="btn btn-secondary btn-block">
+                    Sign Out
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/profile.js"></script>
+</body>
+
+</html>

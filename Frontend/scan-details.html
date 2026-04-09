@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Details - CyberSec Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .severity-breakdown {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .severity-card {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .count-large {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span style="font-size: 1.5rem;">🛡️</span> CyberSec
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="scan-new.html" class="nav-item"><span>🚀</span> New Scan</a>
+                <a href="scan-history.html" class="nav-item active"><span>clock</span> History</a>
+                <a href="bugs.html" class="nav-item"><span>🐛</span> Vulnerabilities</a>
+                <a href="profile.html" class="nav-item"><span>👤</span> Profile</a>
+            </nav>
+            <div class="user-profile-mini">
+                <div
+                    style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-hover); display: flex; align-items: center; justify-content: center;">
+                    👤</div>
+                <div style="flex: 1;">User</div>
+                <button id="logout-btn" class="btn-icon">🚪</button>
+            </div>
+        </aside>
+
+        <header class="topbar">
+            <h1 class="page-title">Scan Details</h1>
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px;">☀️</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="details-header">
+                <div>
+                    <h2 id="scan-target" style="font-size: 1.5rem; margin-bottom: 8px;">Loading...</h2>
+                    <p id="scan-id-display" style="color: var(--text-secondary); font-family: monospace;"></p>
+                </div>
+                <div id="scan-status">
+                    <!-- Status Badge -->
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="severity-breakdown">
+                <div class="severity-card" style="border-top: 3px solid var(--severity-critical)">
+                    <div style="color: var(--severity-critical)">Critical</div>
+                    <div id="count-critical" class="count-large">0</div>
+                </div>
+                <div class="severity-card" style="border-top: 3px solid var(--severity-high)">
+                    <div style="color: var(--severity-high)">High</div>
+                    <div id="count-high" class="count-large">0</div>
+                </div>
+                <div class="severity-card" style="border-top: 3px solid var(--severity-medium)">
+                    <div style="color: var(--severity-medium)">Medium</div>
+                    <div id="count-medium" class="count-large">0</div>
+                </div>
+                <div class="severity-card" style="border-top: 3px solid var(--severity-low)">
+                    <div style="color: var(--severity-low)">Low</div>
+                    <div id="count-low" class="count-large">0</div>
+                </div>
+                <div class="severity-card" style="border-top: 3px solid var(--severity-info)">
+                    <div style="color: var(--severity-info)">Info</div>
+                    <div id="count-info" class="count-large">0</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: var(--spacing-lg); margin-bottom: var(--spacing-xl);">
+                <div class="card" style="flex: 1; text-align: center; padding: var(--spacing-md);">
+                    <div style="color: var(--text-secondary); margin-bottom: 4px;">Targets Scanned</div>
+                    <div id="scan-targets-count" style="font-size: 1.25rem; font-weight: 700;">-</div>
+                </div>
+                <div class="card" style="flex: 1; text-align: center; padding: var(--spacing-md);">
+                    <div style="color: var(--text-secondary); margin-bottom: 4px;">Total Issues</div>
+                    <div id="scan-vuln-count" style="font-size: 1.25rem; font-weight: 700;">-</div>
+                </div>
+            </div>
+
+            <!-- Vulnerability List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Vulnerabilities Found</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Severity</th>
+                                <th>Vulnerability Name</th>
+                                <th>Host</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vuln-list">
+                            <tr>
+                                <td colspan="4" class="text-center">Loading vulnerabilities...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/scans.js"></script>
+</body>
+
+</html>

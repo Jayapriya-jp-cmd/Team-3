@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CyberSec Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to access your security dashboard</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="admin@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block mb-3">
+                    Sign In
+                </button>
+                
+                <p class="text-center text-secondary" style="font-size: 0.875rem;">
+                    Don't have an account? <a href="register.html" style="color: var(--primary);">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import Auth from './js/auth.js';
+        import { showToast } from './js/utils.js';
+        import { initTheme } from './js/theme.js';
+
+        // Initialize Theme
+        initTheme();
+
+        // Check if already logged in
+        Auth.redirectIfAuthenticated();
+
+        // Handle Login
+        const loginForm = document.getElementById('login-form');
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = loginForm.querySelector('button');
+            const originalText = btn.textContent;
+
+            try {
+                btn.textContent = 'Signing in...';
+                btn.disabled = true;
+
+                const result = await Auth.login(email, password);
+                
+                if (result.success) {
+                    showToast('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    showToast(result.message, 'error');
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                showToast('An unexpected error occurred', 'error');
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
